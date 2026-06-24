@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hey Raquel 🌸✨</title>
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: black;
+        font-family: Arial, sans-serif;
+    }
+
+    h1 {
+        position: absolute;
+        top: 15%;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #ff4dd2;
+        font-size: 60px;
+        text-shadow: 0 0 10px #ff4dd2, 0 0 20px #ff00ff, 0 0 40px #ff66ff;
+        z-index: 10;
+    }
+
+    /* Quote styling */
+    p {
+        position: absolute;
+        top: 35%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        color: #ffffff;
+        font-size: 20px;
+        line-height: 1.6;
+        text-align: center;
+        text-shadow: 0 0 10px #00ffff, 0 0 20px #0066ff;
+        z-index: 10;
+    }
+
+    .star {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: white;
+        border-radius: 50%;
+        box-shadow: 0 0 10px white;
+        animation: twinkle 2s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+        0%, 100% { opacity: 0.2; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.5); }
+    }
+
+    .flower {
+        position: absolute;
+        font-size: 24px;
+        animation: floatUp 8s linear infinite;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+        to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .firework {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        animation: explode 1.5s ease-out infinite;
+    }
+
+    @keyframes explode {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(20); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Hey Raquel 💖</h1>
+
+<p>
+“In the quiet corners of the village, where the roads are rough and the classrooms are simple, a teacher arrives with nothing but hope in their heart. They may not have much, but they carry the greatest gift of all — the power to change a life with knowledge. Every lesson taught under a tin roof is a seed planted in the soil of tomorrow.” AND ALWAYS KNOW THAT MANY SUCCESSFUL PEOPLE TODAY ARE THE ONES THAT STUDING IN THE VILLAGE .
+</p>
+
+<script>
+    // Stars
+    for (let i = 0; i < 120; i++) {
+        let star = document.createElement("div");
+        star.className = "star";
+        star.style.top = Math.random() * window.innerHeight + "px";
+        star.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(star);
+    }
+
+    // Flowers
+    const flowers = ["🌸","🌺","🌼","🌷","💮"];
+    for (let i = 0; i < 25; i++) {
+        let flower = document.createElement("div");
+        flower.className = "flower";
+        flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+        flower.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(flower);
+    }
+
+    // Fireworks
+    setInterval(() => {
+        let firework = document.createElement("div");
+        firework.className = "firework";
+        firework.style.left = Math.random() * window.innerWidth + "px";
+        firework.style.top = Math.random() * window.innerHeight / 2 + "px";
+        firework.style.background = `hsl(${Math.random() * 360}, 100%, 60%)`;
+        document.body.appendChild(firework);
+
+        setTimeout(() => firework.remove(), 1500);
+    }, 400);
+</script>
+
+</body>
+</html>
